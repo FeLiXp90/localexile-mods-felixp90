@@ -1,0 +1,15 @@
+LocalExile Community Mods — FBecalli
+
+Migrated and maintained from https://github.com/LocalExile/LocalExile-Mods
+under the Apache License 2.0 (LICENSE).
+
+Original mod author
+  Top Tier Only (toptieronly) and Vaal Gem Max (vaalgemmax) — (FBecalli / FeLiXp90)
+
+Upstream contributors to these mods in LocalExile-Mods include Liam Newman (mrnamwen)
+and the LocalExile maintainers (league roll pool isolation, bench tracking, loopback
+command restrictions, and Forbidden Crafting compatibility).
+
+Standalone repository changes by FBecalli include migration to a standalone collection
+repository, version updates for LocalExile 0.9.1-beta, collection index (mods.json),
+documentation, and release packaging.

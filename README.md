@@ -19,6 +19,6 @@ Click a mod's name to open its full documentation, chat commands, and configurat
 2. Search for **Top Tier Only** or **Vaal Gem Max** and click **Install**.
 
 ### Manual Installation
-1. Download the desired release archive (`toptieronly-1.5.5.zip` or `vaalgemmax-1.0.4.zip`) from the [Releases](https://github.com/FeLiXp90/localexile-mods/releases) page.
+1. Download the desired release archive (`toptieronly.zip` or `vaalgemmax.zip`) from the [Releases](https://github.com/FeLiXp90/localexile-mods/releases) page.
 2. Extract its contents into `mods/<id>/` inside your LocalExile server directory (so `mod.json` sits directly at `mods/<id>/mod.json`).
 3. Restart the server or run `/mod_reload <id>`.

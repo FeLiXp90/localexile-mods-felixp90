@@ -35,4 +35,4 @@ Configured via Waypoint or `data/mods/vaalgemmax.json`:
 
 ## Compatibility
 
-- Tested with LocalExile `0.7.3-beta`.
+- Tested with LocalExile `0.7.3-beta` - `0.9.1-beta`

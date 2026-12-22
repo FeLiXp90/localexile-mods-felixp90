@@ -10,7 +10,7 @@ Click a mod's name to open its full documentation, chat commands, and configurat
 | Mod | Version | Client Compatibility | Description | Links |
 |---|---|---|---|---|
 | **[Top Tier Only](mods/toptieronly/README.md)** (`toptieronly`) | `1.5.5` | `0.7.3-beta` – `0.9.1-beta` | Forces currency-crafted and/or ground-dropped modifiers to roll the highest tier allowed by Item Level, grants independent perfect numeric rolls (Currency, Ground Loot, Crafting Bench, Uniques, Implicits, Sacred Orb / Base Percentile), and excludes Maps. | [Docs](mods/toptieronly/README.md) · [Code](mods/toptieronly/Server/TopTierOnly.cs) |
-| **[Vaal Gem Max](mods/vaalgemmax/README.md)** (`vaalgemmax`) | `1.0.4` | `0.7.3-beta` – `0.9.1-beta` | Applies customizable guaranteed outcomes (Max Level +1, 23% Quality, Vaal variant) when corrupting a Skill Gem with a Vaal Orb. | [Docs](mods/vaalgemmax/README.md) · [Folder](mods/vaalgemmax/) |
+| **[Vaal Gem Max](mods/vaalgemmax/README.md)** (`vaalgemmax`) | `1.0.4` | `0.7.3-beta` – `0.9.1-beta` | Applies customizable guaranteed outcomes (Max Level +1, 23% Quality, Vaal variant) when corrupting a Skill Gem with a Vaal Orb. | [Docs](mods/vaalgemmax/README.md) · [Code](mods/vaalgemmax/Server/vaalgemmax.cs) |
 
 ## Installation
 

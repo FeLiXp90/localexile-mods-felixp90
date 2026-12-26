@@ -1,11 +1,18 @@
 # Vaal Gem Max
 
-Applies customizable guaranteed outcomes when corrupting an uncorrupted, non-mirrored, non-vestigial Skill Gem with a **Vaal Orb** (including **Hinekora's Lock** foresight previews).
+Applies customizable guaranteed incremental outcomes when corrupting an uncorrupted, non-mirrored, non-vestigial Skill Gem with a **Vaal Orb** (including **Hinekora's Lock** foresight previews).
+
+## What Changed in v2.0.0
+
+Starting in **v2.0.0**, Vaal Gem Max shifts from forcing absolute `21 / 23%` values to applying **incremental corruption upgrades** on top of the gem's current state:
+- **Level** increases by `+1` up to `MaxLevel + 1` (e.g., Level 20 -> 21, Level 15 -> 16, Empower Level 3 -> 4).
+- **Quality** increases by `+3%` up to `23%` (e.g., 20% -> 23%, 0% -> 3%).
+- Settings keys (`forceLevel21` and `forceQuality23`) remain unchanged for backward compatibility with existing `data/mods/vaalgemmax.json` configurations.
 
 ## Features
 
-- **Force Max Level +1 (`forceLevel21`):** Sets the corrupted gem's experience to `-1` (`MaxLevel + 1`, such as Level 21 for standard skill gems).
-- **Force 23% Quality (`forceQuality23`):** Sets the corrupted gem's quality to `23%` on gems that support quality.
+- **Guarantee +1 Level (`forceLevel21`):** Increases the corrupted gem's level by `+1` up to `MaxLevel + 1` (such as Level 21 for standard skill gems).
+- **Guarantee +3% Quality (`forceQuality23`):** Increases the corrupted gem's quality by `+3%` up to `23%` on gems that support quality.
 - **Convert to Vaal Variant (`forceVaalVariant`):** Converts supported gems into their matching creatable Vaal variant while preserving transfigured variant matching and gem level scaling when `forceLevel21` is disabled. Gems without a Vaal variant keep their base gem type.
 
 While any override is active, unchecked options keep the original gem's corresponding properties. Turning off all three overrides or the master switch leaves the ordinary Vaal Orb roll intact. Changes only affect future rolls. Completed corruptions remain on the item.
@@ -18,8 +25,8 @@ Anyone can check status. Only a loopback connection on the server machine can ch
 | --- | --- |
 | `/vgm` | Displays current mod status and toggle states. |
 | `/vgm_toggle` | Enables or disables the mod's corruption overrides. |
-| `/vgm_lvl` | Toggles forced `MaxLevel + 1` (Level 21). |
-| `/vgm_qual` | Toggles forced `23%` quality. |
+| `/vgm_lvl` | Toggles guaranteed `+1` level (up to `MaxLevel + 1`). |
+| `/vgm_qual` | Toggles guaranteed `+3%` quality (up to `23%`). |
 | `/vgm_vaal` | Toggles forced conversion to the Vaal variant. |
 
 ## Settings
@@ -29,8 +36,8 @@ Configured via Waypoint or `data/mods/vaalgemmax.json`:
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `enabled` | `bool` | `true` | Master toggle for custom Vaal Orb gem corruption. |
-| `forceLevel21` | `bool` | `true` | Sets corrupted gem to `MaxLevel + 1` (e.g., Level 21). |
-| `forceQuality23` | `bool` | `true` | Sets corrupted gem quality to `23%`. |
+| `forceLevel21` | `bool` | `true` | Increases corrupted gem level by `+1` up to `MaxLevel + 1` (e.g., Level 21). |
+| `forceQuality23` | `bool` | `true` | Increases corrupted gem quality by `+3%` up to `23%`. |
 | `forceVaalVariant` | `bool` | `true` | Converts supported gems to their Vaal variant. |
 
 ## Compatibility

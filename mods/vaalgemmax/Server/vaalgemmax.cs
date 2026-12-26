@@ -83,14 +83,23 @@ public sealed class VaalGemMaxMod : IMod
         }
 
         Toggle("vgm_toggle", "Enabled", "启用状态", s => s.Enabled, (s, v) => s with { Enabled = v });
-        Toggle("vgm_lvl", "Max level +1", "最高等级 +1", s => s.ForceLevel21, (s, v) => s with { ForceLevel21 = v });
-        Toggle("vgm_qual", "23% quality", "23%品质", s => s.ForceQuality23, (s, v) => s with { ForceQuality23 = v });
+        Toggle("vgm_lvl", "+1 Level", "最高等级 +1", s => s.ForceLevel21, (s, v) => s with { ForceLevel21 = v });
+        Toggle("vgm_qual", "+3% Quality", "+3% 品质", s => s.ForceQuality23, (s, v) => s with { ForceQuality23 = v });
         Toggle("vgm_vaal", "Vaal variant", "瓦尔版本", s => s.ForceVaalVariant, (s, v) => s with { ForceVaalVariant = v });
+    }
+
+    static int ExperienceForLevel(ItemCatalog.GemType targetGem, int targetLevel)
+    {
+        int clamped = Math.Clamp(targetLevel, 1, targetGem.MaxLevel + 1);
+        return clamped > targetGem.MaxLevel ? -1 : targetGem.ExperienceFor(clamped);
     }
 
     static Item ApplyCustomCorruption(ItemCatalog catalog, ItemCatalog.GemType gem, Item original,
         Item rolled, SettingsModel settings)
     {
+        int baseLevel = Math.Max(1, gem.Level(original.GemExperience));
+        int desiredLevel = settings.ForceLevel21 ? baseLevel + 1 : baseLevel;
+
         // Restore only the fields controlled by the corruption roll. Keep other subscribers' metadata.
         var result = rolled with
         {
@@ -98,7 +107,9 @@ public sealed class VaalGemMaxMod : IMod
             Components = original.Components,
             VisualIdentity = original.VisualIdentity,
             GemVariant = original.GemVariant,
-            GemExperience = settings.ForceLevel21 ? -1 : original.GemExperience,
+            GemExperience = settings.ForceLevel21
+                ? ExperienceForLevel(gem, desiredLevel)
+                : original.GemExperience,
             Quality = original.Quality,
         };
 
@@ -112,11 +123,9 @@ public sealed class VaalGemMaxMod : IMod
             && vaalGem.Variants.FirstOrDefault(v => v.Creatable
                 && (uint)v.Index < (uint)vaalGem.Variants.Count && v.Effect2 == gem.Variant(original.GemVariant).Effect) is { } variant)
         {
-            int effectiveXp = settings.ForceLevel21
-                ? -1
-                : (vaalGem.Level(result.GemExperience) == gem.Level(result.GemExperience)
-                    ? result.GemExperience
-                    : vaalGem.ExperienceFor(gem.Level(result.GemExperience)));
+            int effectiveXp = !settings.ForceLevel21 && vaalGem.Level(original.GemExperience) == baseLevel
+                ? original.GemExperience
+                : ExperienceForLevel(vaalGem, desiredLevel);
 
             result = result with
             {
@@ -129,7 +138,8 @@ public sealed class VaalGemMaxMod : IMod
         }
 
         return settings.ForceQuality23 && result.Components.Contains("Quality")
-            ? result with { Quality = 23 } : result;
+            ? result with { Quality = (byte)Math.Min(original.Quality + 3, 23) }
+            : result;
     }
 
     // settings.json offers exactly "en" and "zh-Hans"; ModSettings merges and validates the stored values inside
@@ -145,13 +155,13 @@ public sealed class VaalGemMaxMod : IMod
         "瓦尔宝石满配",
         $"启用状态：{State(s.Enabled, zh)} (/vgm_toggle)",
         $"最高等级 +1：{State(s.ForceLevel21, zh)} (/vgm_lvl)",
-        $"23%品质：{State(s.ForceQuality23, zh)} (/vgm_qual)",
+        $"+3% 品质：{State(s.ForceQuality23, zh)} (/vgm_qual)",
         $"瓦尔版本：{State(s.ForceVaalVariant, zh)} (/vgm_vaal)")
         : string.Join('\n',
         "Vaal Gem Max",
         $"Enabled {State(s.Enabled, zh)} (/vgm_toggle)",
-        $"Max level +1 {State(s.ForceLevel21, zh)} (/vgm_lvl)",
-        $"23% quality {State(s.ForceQuality23, zh)} (/vgm_qual)",
+        $"+1 Level {State(s.ForceLevel21, zh)} (/vgm_lvl)",
+        $"+3% Quality {State(s.ForceQuality23, zh)} (/vgm_qual)",
         $"Vaal variant {State(s.ForceVaalVariant, zh)} (/vgm_vaal)");
     }
 }

@@ -10,14 +10,14 @@
     "forceLevel21": {
       "type": "bool",
       "default": true,
-      "label": "Force Max Level +1 (Level 21)",
-      "description": "Sets the corrupted gem to its maximum level +1, such as Level 21 for standard gems (/vgm_lvl)."
+      "label": "Guarantee +1 Level",
+      "description": "Increases the corrupted gem's level by +1 up to Max Level +1, such as Level 21 for standard gems (/vgm_lvl)."
     },
     "forceQuality23": {
       "type": "bool",
       "default": true,
-      "label": "Force 23% Quality",
-      "description": "Sets the corrupted gem's quality to 23% when supported (/vgm_qual)."
+      "label": "Guarantee +3% Quality",
+      "description": "Increases the corrupted gem's quality by +3% up to 23% when supported (/vgm_qual)."
     },
     "forceVaalVariant": {
       "type": "bool",

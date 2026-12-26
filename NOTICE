@@ -1,4 +1,4 @@
-LocalExile Community Mods — FBecalli
+﻿LocalExile Community Mods — FBecalli
 
 Migrated and maintained from https://github.com/LocalExile/LocalExile-Mods
 under the Apache License 2.0 (LICENSE).
@@ -8,8 +8,9 @@ Original mod author
 
 Upstream contributors to these mods in LocalExile-Mods include Liam Newman (mrnamwen)
 and the LocalExile maintainers (league roll pool isolation, bench tracking, loopback
-command restrictions, and Forbidden Crafting compatibility).
+command restrictions, and Forbidden Crafting compatibility), as well as lxf505226
+(Simplified Chinese localization in PRs #228 and #229).
 
 Standalone repository changes by FBecalli include migration to a standalone collection
-repository, version updates for LocalExile 0.9.1-beta, collection index (mods.json),
-documentation, and release packaging.
+repository, version updates for LocalExile 0.9.1-beta and 0.10.0-beta, collection index
+(mods.json), documentation, and release packaging.

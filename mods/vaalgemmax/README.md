@@ -36,3 +36,8 @@ Configured via Waypoint or `data/mods/vaalgemmax.json`:
 ## Compatibility
 
 - Tested with LocalExile `0.7.3-beta` - `0.10.0-beta`
+- **language** (choice, default: en): Language of /vgm and /vgm_* replies, usage and loopback errors: en or zh-Hans. The /commands help lines are always bilingual English/Chinese and do not follow this setting.
+
+## Language
+
+Server chat replies, usage and loopback errors default to English. Set the language setting to zh-Hans for Simplified Chinese, or en for English. The settings schema offers exactly those two values; any other tag (for example zh-CN, zh-SG, zh-Hans-CN or zh-hans) is logged and falls back to en when the settings are read. Saving a toggle normalizes language to en or zh-Hans; because en is the default, ModSettings.Saved omits it from the saved file. The /commands help lines are unconditionally bilingual: /vgm and each /vgm_* entry contain English and Chinese, with an ASCII  ( before the explanation so ShortUsage trims it. This is a server-only mod: only its server chat replies and errors are localized; logs and item data stay in English, and the mod metadata in mod.json and settings.json stays English.
